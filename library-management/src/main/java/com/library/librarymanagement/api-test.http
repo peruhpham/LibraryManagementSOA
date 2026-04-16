@@ -1,0 +1,78 @@
+### 1. Thêm một cuốn sách mới (POST)
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Clean Architecture - Robert C. Martin"
+}
+
+###
+
+### 2. Lấy danh sách toàn bộ sách (GET)
+GET http://localhost:8080/books
+Accept: application/json
+
+###
+
+### 3. Thêm cuốn sách thứ hai (POST)
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "Design Patterns: Elements of Reusable Object-Oriented Software"
+}
+
+### Thêm Độc giả mới (POST)
+POST http://localhost:8080/readers
+Content-Type: application/json
+
+{
+  "name": "Nguyen Van A"
+}
+
+
+### Mượn sách thành công (Lấy ID thật điền vào đây)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{
+  "readerId": "69dfbe85214399fdfe5b1ada",
+  "bookId": "69dfbd8537e14fb4cba9ea17"
+}
+
+### Kiểm tra lỗi (Bấm mượn lại lần nữa cuốn sách trên)
+# Hệ thống phải trả về lỗi 409 Conflict vì sách đã bị mượn
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{
+  "readerId": "69dfbe85214399fdfe5b1ada",
+  "bookId": "69dfbd8537e14fb4cba9ea17"
+}
+
+
+
+### Trả sách (Sử dụng ID của phiếu mượn)
+PUT http://localhost:8080/loans/69dfc0795be8b51c0bad7d92/return
+
+
+
+### Kịch bản 1: Thử mượn lại cuốn sách đang được mượn
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{
+  "readerId": "69dfbe85214399fdfe5b1ada",
+  "bookId": "69dfbd8537e14fb4cba9ea17"
+}
+
+
+
+### Kịch bản 2: Mượn một cuốn sách với ID giả (không tồn tại)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{
+  "readerId": "69dfbe85214399fdfe5b1ada",
+  "bookId": "650000000000000000000000"
+}
